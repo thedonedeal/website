@@ -94,6 +94,7 @@ export default function BlogPost() {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
+    keywords: postMeta.keywords.join(', '),
     image: resolveImageUrl(post.image),
     datePublished: new Date(post.date).toISOString(),
     author: { '@type': 'Organization', name: 'Done Deal' },

@@ -1,5 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { appUrl } from '../config/app';
+import useUtmSource, { pageSlugFromPath } from '../hooks/useUtmSource';
 
 const FOOTER_LINKS = [
   {
@@ -11,6 +13,7 @@ const FOOTER_LINKS = [
     links: [
       { label: 'For investors', href: '/investors' },
       { label: 'Mandates', href: '/mandates' },
+      { label: 'Valuation calculator', href: appUrl('valuation-calculator'), utm: true },
     ],
   },
   {
@@ -64,6 +67,13 @@ const socialLinks = [
 ];
 
 export default function Footer({ theme = 'dark' }) {
+  // App links flagged `utm` are tagged "<page>_site-footer" (distinct from the
+  // homepage CTA band's "home-footer"). An incoming utm_source still wins.
+  const { pathname } = useLocation();
+  const utmSource = useUtmSource(`${pageSlugFromPath(pathname)}_site-footer`);
+  const withUtm = (link) =>
+    link.utm ? `${link.href}?utm_source=${encodeURIComponent(utmSource)}` : link.href;
+
   const light = theme === 'light';
   const footerClass = light
     ? 'footer footer-light !mt-0 !border-t !border-[var(--line-ink)] !bg-[var(--paper)] !py-14 md:!pb-[50px] md:!pt-20'
@@ -107,7 +117,7 @@ export default function Footer({ theme = 'dark' }) {
                 <Link
                   key={link.href}
                   className={linkClass}
-                  to={link.href}
+                  to={withUtm(link)}
                 >
                   {link.label}
                 </Link>

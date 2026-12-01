@@ -530,7 +530,7 @@ export default function Mandates() {
                   </a>
                   <a
                     className="link"
-                    href={appUrl('valuation-calculator')}
+                    href={`${appUrl('valuation-calculator')}?utm_source=${encodeURIComponent(utmSource)}`}
                     onClick={() => trackEvent(POSTHOG_EVENTS.MANDATE_LANDING_PAGE.WEBSITE_MANDATE_LP_GET_VALUATION_CLICKED_FOOTER)}
                   >
                     Get your valuation <span className="arrow">→</span>

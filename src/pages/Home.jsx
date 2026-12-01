@@ -23,7 +23,8 @@ import useMakersPin from '../hooks/useMakersPin';
 import useProcessScenes from '../hooks/useProcessScenes';
 import useScrollPercentageTracker from '../hooks/useScrollPercentageTracker';
 import Seo from '../components/Seo';
-import { SITE_URL, SITE_NAME, ROUTE_META } from '../seo/meta';
+import { SITE_URL, SITE_NAME, ROUTE_META, ORGANIZATION_TOPICS } from '../seo/meta';
+import { appUrl } from '../config/app';
 import { trackEvent } from '../helper/posthogHelper';
 import { POSTHOG_EVENTS } from '../constants/posthogEvents';
 
@@ -33,6 +34,24 @@ const STRUCTURED_DATA = {
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/assets/done-deal-icon.svg`,
+  description: ROUTE_META['/'].description,
+  areaServed: { '@type': 'Country', name: 'India' },
+  knowsAbout: ORGANIZATION_TOPICS,
+  // The free valuation calculator linked from the nav on every page.
+  makesOffer: {
+    '@type': 'Offer',
+    price: 0,
+    priceCurrency: 'INR',
+    itemOffered: {
+      '@type': 'WebApplication',
+      name: 'Startup Valuation Calculator',
+      description:
+        'A free, indicative valuation range for Indian startups, built from comparable deals in your sector.',
+      url: appUrl('valuation-calculator'),
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+    },
+  },
   sameAs: [],
 };
 

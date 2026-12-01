@@ -18,6 +18,7 @@ export const POSTHOG_EVENTS = {
     WEBSITE_HEADER_FAQ_CLICKED: 'website_header_faq_clicked',
     WEBSITE_HEADER_BLOG_CLICKED: 'website_header_blog_clicked',
     WEBSITE_HEADER_ABOUT_US_CLICKED: 'website_header_about_us_clicked',
+    WEBSITE_HEADER_GET_VALUATION_CLICKED: 'website_header_get_valuation_clicked',
     WEBSITE_GET_STARTED_CLICKED: 'website_get_started_clicked', // page_section: 'header'
   },
 
